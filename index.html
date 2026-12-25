@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Zed Football Hub — Football news, match coverage, businesses, careers, products and services.">
+
+  <meta name="theme-color" content="#14243a">
+
+  <title>Zed Football Hub | Football. Business. Opportunity.</title>
+
+  <!-- Font connections -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Website fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Main JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+
+      <a href="index.html" class="brand" aria-label="Zed Football Hub homepage">
+        <span class="brand-mark">Z</span>
+        <span class="brand-text">
+          <strong>ZED FOOTBALL</strong>
+          <small>HUB</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+
+        <button class="search-button" type="button" aria-label="Search">
+          <span aria-hidden="true">⌕</span>
+        </button>
+
+        <!-- THEME SELECTOR -->
+        <select
+          class="theme-select"
+          id="zfhThemeSelect"
+          aria-label="Choose website theme"
+          title="Choose website theme"
+        >
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="black">Black</option>
+        </select>
+
+        <button class="account-button" type="button" disabled>
+          Sign in (soon)
+        </button>
+
+      </div>
+    </div>
+
+    <div id="zfhNavigation" class="zfh-navigation-slot"></div>
+  </header>
+
+
+  <main>
+    <div class="container page-content">
+
+      <!-- HERO / TOP STORY -->
+      <section class="hero-section">
+
+        <div class="section-heading">
+          <div>
+            <h1>Football. Business. Opportunity.</h1>
+            <p>
+              Your destination for football news, live action and opportunities beyond the game.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+
+          <!-- TOP STORY CAROUSEL -->
+          <article class="featured-story" style="grid-column: 1 / -1;">
+
+            <div
+              class="featured-image zfh-top-carousel"
+              id="zfhTopCarousel"
+              aria-roledescription="carousel"
+              aria-label="Featured football stories"
+            >
+
+              <!-- SLIDE 1 -->
+              <div class="zfh-top-slide active" data-top-slide aria-hidden="false">
+
+                <img
+                  src="assets/images/homepage-featured.png"
+                  alt="Football stadium and supporters"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+
+                <span class="image-label">TOP STORY</span>
+
+                <div class="image-caption">
+                  <span class="zfh-story-category">FOOTBALL</span>
+
+                  <h2>Every story. Every moment. Every angle.</h2>
+
+                  <p>
+                    Follow the latest from the world of football.
+                  </p>
+
+                  <a href="news.html" class="text-link">
+                    Explore news <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+
+              <!-- SLIDE 2 -->
+              <div class="zfh-top-slide" data-top-slide aria-hidden="true" inert>
+
+                <img
+                  src="assets/images/homepage-featured.png"
+                  alt="Football supporters watching a match"
+                  loading="lazy"
+                >
+
+                <span class="image-label">TOP STORY</span>
+
+                <div class="image-caption">
+                  <span class="zfh-story-category">WORLD FOOTBALL</span>
+
+                  <h2>The biggest stories in the global game.</h2>
+
+                  <p>
+                    Discover the latest developments, headlines and football analysis.
+                  </p>
+
+                  <a href="news.html" class="text-link">
+                    Explore world football <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+
+              <!-- SLIDE 3 -->
+              <div class="zfh-top-slide" data-top-slide aria-hidden="true" inert>
+
+                <img
+                  src="assets/images/homepage-featured.png"
+                  alt="Football stadium"
+                  loading="lazy"
+                >
+
+                <span class="image-label">TOP STORY</span>
+
+                <div class="image-caption">
+                  <span class="zfh-story-category">AFRICAN FOOTBALL</span>
+
+                  <h2>Africa's football story deserves the spotlight.</h2>
+
+                  <p>
+                    Follow the players, clubs and competitions shaping African football.
+                  </p>
+
+                  <a href="news.html" class="text-link">
+                    Explore African football <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+
+              <!-- SLIDE 4 -->
+              <div class="zfh-top-slide" data-top-slide aria-hidden="true" inert>
+
+                <img
+                  src="assets/images/homepage-featured.png"
+                  alt="Football ground and supporters"
+                  loading="lazy"
+                >
+
+                <span class="image-label">TOP STORY</span>
+
+                <div class="image-caption">
+                  <span class="zfh-story-category">ZAMBIAN FOOTBALL</span>
+
+                  <h2>Celebrating the beautiful game in Zambia.</h2>
+
+                  <p>
+                    Stay connected with local clubs, competitions and the national team.
+                  </p>
+
+                  <a href="news.html" class="text-link">
+                    Explore Zambian football <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+
+              <!-- CAROUSEL CONTROLS -->
+              <div class="zfh-top-controls">
+
+                <button
+                  type="button"
+                  class="zfh-top-arrow zfh-top-previous"
+                  aria-label="Previous featured story"
+                >
+                  &#8592;
+                </button>
+
+                <div class="zfh-top-dots" aria-label="Choose featured story">
+
+                  <button type="button" class="zfh-top-dot active" data-top-dot="0" aria-label="Show story 1" aria-current="true"></button>
+
+                  <button type="button" class="zfh-top-dot" data-top-dot="1" aria-label="Show story 2" aria-current="false"></button>
+
+                  <button type="button" class="zfh-top-dot" data-top-dot="2" aria-label="Show story 3" aria-current="false"></button>
+
+                  <button type="button" class="zfh-top-dot" data-top-dot="3" aria-label="Show story 4" aria-current="false"></button>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="zfh-top-arrow zfh-top-next"
+                  aria-label="Next featured story"
+                >
+                  &#8594;
+                </button>
+
+              </div>
+
+
+              <!-- PAUSE / PLAY -->
+              <button
+                type="button"
+                class="zfh-top-pause"
+                aria-label="Pause automatic story rotation"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">&#10074;&#10074;</span>
+              </button>
+
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- MATCH CENTRE -->
+      <section class="content-section" id="matches">
+
+        <div class="section-title-row">
+          <div>
+            <h2>Match Centre</h2>
+            <p>
+              Fixtures, live scores and results.
+            </p>
+          </div>
+
+          <a href="matches.html" class="text-link">
+            All matches →
+          </a>
+        </div>
+
+
+        <div class="match-toolbar">
+
+          <div class="match-tabs">
+
+            <button
+              class="match-tab active"
+              type="button"
+              data-status="upcoming"
+              aria-pressed="true"
+            >
+              Upcoming
+            </button>
+
+            <button
+              class="match-tab"
+              type="button"
+              data-status="live"
+              aria-pressed="false"
+            >
+              Live
+            </button>
+
+            <button
+              class="match-tab"
+              type="button"
+              data-status="results"
+              aria-pressed="false"
+            >
+              Results
+            </button>
+
+          </div>
+
+          <span class="data-notice">
+            Sample layout · No live data connected
+          </span>
+
+        </div>
+
+
+        <div class="match-grid">
+
+          <article class="match-card" data-status="upcoming">
+
+            <div class="match-card-top">
+              <span>ENGLISH PREMIER LEAGUE</span>
+              <span class="match-status">UPCOMING</span>
+            </div>
+
+            <div class="match-teams">
+
+              <div class="team">
+                <span class="team-placeholder" aria-hidden="true">A</span>
+                <strong>Team A</strong>
+              </div>
+
+              <div class="match-time">
+                <strong>--:--</strong>
+                <small>Kick-off</small>
+              </div>
+
+              <div class="team">
+                <span class="team-placeholder" aria-hidden="true">B</span>
+                <strong>Team B</strong>
+              </div>
+
+            </div>
+
+            <div class="match-card-bottom">
+              <span>Fixture information pending</span>
+            </div>
+
+          </article>
+
+
+          <article class="match-card" data-status="upcoming">
+
+            <div class="match-card-top">
+              <span>SPANISH LA LIGA</span>
+              <span class="match-status">UPCOMING</span>
+            </div>
+
+            <div class="match-teams">
+
+              <div class="team">
+                <span class="team-placeholder" aria-hidden="true">C</span>
+                <strong>Team C</strong>
+              </div>
+
+              <div class="match-time">
+                <strong>--:--</strong>
+                <small>Kick-off</small>
+              </div>
+
+              <div class="team">
+                <span class="team-placeholder" aria-hidden="true">D</span>
+                <strong>Team D</strong>
+              </div>
+
+            </div>
+
+            <div class="match-card-bottom">
+              <span>Fixture information pending</span>
+            </div>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- EXPLORE ZFH -->
+      <section class="content-section" id="explore">
+
+        <aside class="hero-sidebar">
+
+          <div class="sidebar-heading">
+            <h2>Explore ZFH</h2>
+            <span>Discover more</span>
+          </div>
+
+
+          <a href="matches.html" class="explore-card">
+
+            <span class="explore-icon" aria-hidden="true">⚽</span>
+
+            <span class="explore-copy">
+              <strong>Match Centre</strong>
+              <small>Fixtures, results and tables</small>
+            </span>
+
+            <span class="explore-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+
+          <a href="business.html" class="explore-card">
+
+            <span class="explore-icon" aria-hidden="true">▦</span>
+
+            <span class="explore-copy">
+              <strong>Business Directory</strong>
+              <small>Find companies and brands</small>
+            </span>
+
+            <span class="explore-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+
+          <a href="more.html#careers" class="explore-card">
+
+            <span class="explore-icon" aria-hidden="true">↗</span>
+
+            <span class="explore-copy">
+              <strong>Careers</strong>
+              <small>Jobs and career opportunities</small>
+            </span>
+
+            <span class="explore-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+
+          <a href="more.html#marketplace" class="explore-card">
+
+            <span class="explore-icon" aria-hidden="true">◇</span>
+
+            <span class="explore-copy">
+              <strong>Marketplace</strong>
+              <small>Products and services</small>
+            </span>
+
+            <span class="explore-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+        </aside>
+
+      </section>
+
+
+      <!-- BUSINESS SPOTLIGHT ADVERTISING -->
+      <section class="advertising-section" aria-label="Sponsored advertising">
+
+        <div class="advertising-label">
+          <span>BUSINESS SPOTLIGHT</span>
+          <span>SPONSORED</span>
+        </div>
+
+        <div class="advertising-content" id="advertisingContent">
+
+          <div class="advertising-copy">
+
+            <span class="ad-kicker">REACH NEW AUDIENCES</span>
+
+            <h2>Put your business in the spotlight.</h2>
+
+            <p>
+              Connect with audiences and grow your brand through ZFH.
+            </p>
+
+            <a href="business.html" class="ad-button">
+              Advertise with us
+            </a>
+
+          </div>
+
+          <div class="advertising-visual" aria-hidden="true">
+            <span class="ad-visual-circle"></span>
+            <span class="ad-visual-text">ZFH<br>BUSINESS</span>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- LATEST NEWS -->
+      <section class="content-section" id="news">
+
+        <div class="section-title-row">
+          <div>
+            <h2>Latest News</h2>
+            <p>
+              The latest stories from across the game.
+            </p>
+          </div>
+
+          <a href="news.html" class="text-link">
+            All news →
+          </a>
+        </div>
+
+
+        <div class="news-grid">
+
+          <article class="news-card">
+
+            <div class="news-image news-image-one">
+              <span>FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">WORLD FOOTBALL</span>
+
+              <h3>Inside the world of football</h3>
+
+              <p>
+                News, analysis and major developments from the global game.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>News update</span>
+              </div>
+
+            </div>
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-image news-image-two">
+              <span>AFRICAN FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">AFRICAN FOOTBALL</span>
+
+              <h3>Africa's football spotlight</h3>
+
+              <p>
+                Follow the teams, players and competitions making headlines.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>News update</span>
+              </div>
+
+            </div>
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-image news-image-three">
+              <span>ZAMBIAN FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">ZAMBIAN FOOTBALL</span>
+
+              <h3>Football in Zambia</h3>
+
+              <p>
+                Follow local clubs, competitions and the national game.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>News update</span>
+              </div>
+
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- BUSINESS HUB -->
+      <section class="content-section business-section" id="business">
+
+        <div class="section-title-row">
+          <div>
+            <h2>Business Hub</h2>
+            <p>
+              Businesses, careers, products and services.
+            </p>
+          </div>
+
+          <a href="business.html" class="text-link">
+            Explore Business Hub →
+          </a>
+        </div>
+
+
+        <div class="business-grid">
+
+          <a href="business.html" class="business-card">
+
+            <span class="business-icon" aria-hidden="true">▦</span>
+
+            <div>
+              <h3>Directory</h3>
+              <p>Explore businesses and brands.</p>
+            </div>
+
+          </a>
+
+
+          <a href="more.html#careers" class="business-card">
+
+            <span class="business-icon" aria-hidden="true">↗</span>
+
+            <div>
+              <h3>Careers</h3>
+              <p>Discover job opportunities.</p>
+            </div>
+
+            <span class="business-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+
+          <a href="more.html#marketplace" class="business-card">
+
+            <span class="business-icon" aria-hidden="true">◇</span>
+
+            <div>
+              <h3>Marketplace</h3>
+              <p>Browse products and sellers.</p>
+            </div>
+
+            <span class="business-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+
+          <a href="more.html#services" class="business-card">
+
+            <span class="business-icon" aria-hidden="true">✳</span>
+
+            <div>
+              <h3>Services</h3>
+              <p>Find trusted service providers.</p>
+            </div>
+
+            <span class="business-arrow" aria-hidden="true">→</span>
+
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="brand footer-logo">
+
+            <span class="brand-mark">Z</span>
+
+            <span class="brand-text">
+              <strong>ZED FOOTBALL</strong>
+              <small>HUB</small>
+            </span>
+
+          </a>
+
+          <p>
+            Football, business and opportunities — connected in one place.
+          </p>
+
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Football</h3>
+          <a href="news.html">News</a>
+          <a href="matches.html">Matches</a>
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Business</h3>
+          <a href="business.html">Directory</a>
+          <a href="more.html#careers">Careers</a>
+          <a href="more.html#marketplace">Marketplace</a>
+          <a href="more.html#services">Services</a>
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Information</h3>
+          <a href="more.html#about">About ZFH</a>
+          <a href="more.html#contact">Contact</a>
+          <a href="more.html#privacy">Privacy</a>
+          <a href="more.html#terms">Terms</a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="currentYear">2026</span> Zed Football Hub.
+        </span>
+
+        <span>Football. Business. Opportunity.</span>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- BUSINESS WIDGET -->
+  <aside class="business-widget" aria-label="Business Hub shortcut">
+
+    <div class="business-widget-copy">
+
+      <span class="widget-indicator"></span>
+
+      <div>
+        <strong>Business Hub</strong>
+        <small>Explore businesses and opportunities</small>
+      </div>
+
+    </div>
+
+    <a href="business.html" aria-label="Explore Business Hub">
+      Explore <span aria-hidden="true">→</span>
+    </a>
+
+  </aside>
+
+</body>
+</html>

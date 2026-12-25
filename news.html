@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore the latest football news, match reports, transfer developments and analysis from Zambia, Africa and around the world on Zed Football Hub.">
+
+  <meta name="theme-color" content="#14243a">
+
+  <title>Football News | Zed Football Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    /* =====================================================
+       NEWS PAGE TYPOGRAPHY & READABILITY
+    ===================================================== */
+
+    .news-page-intro h1,
+    .news-featured-content h2,
+    .section-title-row h2,
+    .news-card-content h3 {
+      font-family: 'Manrope', sans-serif;
+      text-wrap: balance;
+    }
+
+    .news-page-intro h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .news-page-intro p,
+    .section-title-row p {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 400;
+      max-width: 650px;
+    }
+
+    .news-featured-content h2 {
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .news-featured-content p {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .news-card-content h3 {
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .news-card-content p {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .news-category-list a {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .content-category {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .article-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .news-demo-label {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .news-filter-empty {
+      margin-top: 20px;
+      padding: 25px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .news-card[hidden] {
+      display: none !important;
+    }
+
+    .news-category-list a.active {
+      color: #FFFFFF;
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .news-category-list a:focus-visible {
+      outline: 3px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    #news {
+      scroll-margin-top: 90px;
+    }
+
+    /* MOBILE READABILITY */
+
+    @media (max-width: 600px) {
+
+      .news-page-intro h1 {
+        font-size: 28px;
+        line-height: 1.25;
+      }
+
+      .news-page-intro p,
+      .section-title-row p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .section-title-row h2 {
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .news-featured-content h2 {
+        font-size: 23px;
+      }
+
+      .news-card-content h3 {
+        font-size: 17px;
+      }
+
+      .news-card-content p {
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .news-category-list a {
+        font-size: 12px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #news {
+        scroll-behavior: auto;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+
+      <a href="index.html" class="brand" aria-label="Zed Football Hub homepage">
+        <span class="brand-mark">Z</span>
+        <span class="brand-text">
+          <strong>ZED FOOTBALL</strong>
+          <small>HUB</small>
+        </span>
+      </a>
+
+      <div id="zfhNavigation" class="zfh-navigation-slot"></div>
+
+      <div class="header-actions">
+
+        <button class="search-button" type="button" aria-label="Search">
+          <span aria-hidden="true">⌕</span>
+        </button>
+
+        <button class="account-button" type="button" disabled>
+          Sign in (soon)
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- NEWS STRIP -->
+    <section class="news-strip" aria-label="News highlights">
+
+      <div class="container news-strip-content">
+
+        <span class="strip-label">NEWS</span>
+
+        <p>Football news, updates and analysis.</p>
+
+        <a href="index.html">
+          Homepage <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <div class="container page-content">
+
+      <!-- NEWS INTRODUCTION -->
+      <section class="news-page-intro">
+
+        <div>
+
+          <h1>Football News</h1>
+
+          <p>
+            Follow the latest stories, match developments and transfer news from Zambia, Africa and around the world.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- FEATURED NEWS -->
+      <section class="news-featured-section">
+
+        <div class="section-title-row">
+
+          <div>
+            <h2>Featured Top Story</h2>
+
+            <p>
+              A closer look at the stories shaping the world of football.
+            </p>
+          </div>
+
+        </div>
+
+
+        <article class="news-featured-card">
+
+          <div class="news-featured-visual">
+            <span>FEATURED</span>
+          </div>
+
+          <div class="news-featured-content">
+
+            <span class="content-category">WORLD FOOTBALL</span>
+
+            <h2>Every story. Every moment. Every angle.</h2>
+
+            <p>
+              Explore football headlines, match reports, transfer developments and analysis from across the game.
+            </p>
+
+            <span class="news-demo-label">
+              Sample content · No published article yet
+            </span>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- NEWS CATEGORIES -->
+      <section class="news-category-section">
+
+        <div class="section-title-row">
+
+          <div>
+            <h2>Explore News Categories</h2>
+
+            <p>
+              Find the football coverage that interests you.
+            </p>
+          </div>
+
+        </div>
+
+
+        <nav class="news-category-list" aria-label="Filter news by category">
+
+          <a href="#news"
+             class="active"
+             data-news-filter="all"
+             aria-current="true">
+            All News
+          </a>
+
+          <a href="#news"
+             data-news-filter="world-football">
+            World Football
+          </a>
+
+          <a href="#news"
+             data-news-filter="zambian-football">
+            Zambian Football
+          </a>
+
+          <a href="#news"
+             data-news-filter="african-football">
+            African Football
+          </a>
+
+          <a href="#news"
+             data-news-filter="transfers">
+            Transfers
+          </a>
+
+          <a href="#news"
+             data-news-filter="analysis">
+            Analysis
+          </a>
+
+          <a href="#news"
+             data-news-filter="womens-football">
+            Women's Football
+          </a>
+
+        </nav>
+
+      </section>
+
+
+      <!-- LATEST NEWS -->
+      <section class="content-section" id="news">
+
+        <div class="section-title-row">
+
+          <div>
+            <h2>Latest Football News</h2>
+
+            <p>
+              News and developments from across the football world.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="news-grid" id="newsGrid">
+
+
+          <!-- WORLD FOOTBALL -->
+          <article class="news-card"
+                   id="world-football"
+                   data-news-category="world-football">
+
+            <div class="news-image news-image-one">
+              <span>WORLD FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">WORLD FOOTBALL</span>
+
+              <h3>Inside World Football</h3>
+
+              <p>
+                Follow major leagues, international competitions, clubs and players from around the world.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- AFRICAN FOOTBALL -->
+          <article class="news-card"
+                   id="african-football"
+                   data-news-category="african-football">
+
+            <div class="news-image news-image-two">
+              <span>AFRICAN FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">AFRICAN FOOTBALL</span>
+
+              <h3>Africa's Football Story</h3>
+
+              <p>
+                Discover the clubs, players and competitions shaping football across the continent.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- ZAMBIAN FOOTBALL -->
+          <article class="news-card"
+                   id="zambian-football"
+                   data-news-category="zambian-football">
+
+            <div class="news-image news-image-three">
+              <span>ZAMBIAN FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">ZAMBIAN FOOTBALL</span>
+
+              <h3>Football in Zambia</h3>
+
+              <p>
+                Follow Zambian clubs, national teams, local competitions and players making their mark.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- TRANSFERS -->
+          <article class="news-card"
+                   id="transfers"
+                   data-news-category="transfers">
+
+            <div class="news-image news-image-one">
+              <span>TRANSFERS</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">TRANSFERS</span>
+
+              <h3>Transfer Centre</h3>
+
+              <p>
+                Keep up with confirmed signings, reported moves, contract news and transfer developments.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- ANALYSIS -->
+          <article class="news-card"
+                   id="analysis"
+                   data-news-category="analysis">
+
+            <div class="news-image news-image-two">
+              <span>ANALYSIS</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">ANALYSIS</span>
+
+              <h3>Beyond the Scoreline</h3>
+
+              <p>
+                Explore tactical insights, team performances and informed perspectives on the game.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- WOMEN'S FOOTBALL -->
+          <article class="news-card"
+                   id="womens-football"
+                   data-news-category="womens-football">
+
+            <div class="news-image news-image-three">
+              <span>WOMEN'S FOOTBALL</span>
+            </div>
+
+            <div class="news-card-content">
+
+              <span class="content-category">WOMEN'S FOOTBALL</span>
+
+              <h3>Women's Football</h3>
+
+              <p>
+                Follow the players, clubs and competitions driving the growth of women's football.
+              </p>
+
+              <div class="article-meta">
+                <span>Editorial desk</span>
+                <span>Sample content</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+
+        <!-- EMPTY FILTER MESSAGE -->
+        <p class="news-filter-empty" id="newsFilterEmpty" hidden>
+          There are no stories in this category yet. Check back for future updates.
+        </p>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="brand footer-logo">
+
+            <span class="brand-mark">Z</span>
+
+            <span class="brand-text">
+              <strong>ZED FOOTBALL</strong>
+              <small>HUB</small>
+            </span>
+
+          </a>
+
+          <p>
+            Football, business and opportunities — connected in one place.
+          </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+          <h3>Football</h3>
+
+          <a href="news.html">News</a>
+          <a href="matches.html">Matches</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+          <h3>Business</h3>
+
+          <a href="business.html">Directory</a>
+          <a href="more.html#careers">Careers</a>
+          <a href="more.html#marketplace">Marketplace</a>
+          <a href="more.html#services">Services</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+          <h3>Information</h3>
+
+          <a href="more.html#about">About ZFH</a>
+          <a href="more.html#contact">Contact</a>
+          <a href="more.html#privacy">Privacy</a>
+          <a href="more.html#terms">Terms</a>
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="currentYear">2026</span> Zed Football Hub.
+        </span>
+
+        <span>Football. Business. Opportunities.</span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BUSINESS HUB SHORTCUT -->
+  <aside class="business-widget" aria-label="Business Hub shortcut">
+
+    <div class="business-widget-copy">
+
+      <span class="widget-indicator"></span>
+
+      <div>
+        <strong>Business Hub</strong>
+        <small>Discover businesses and opportunities</small>
+      </div>
+
+    </div>
+
+    <a href="business.html" aria-label="Explore Business Hub">
+      Explore <span aria-hidden="true">→</span>
+    </a>
+
+  </aside>
+
+
+  <!-- NEWS CATEGORY FILTER -->
+  <script>
+    (() => {
+      "use strict";
+
+      const filters = document.querySelectorAll("[data-news-filter]");
+      const cards = document.querySelectorAll("[data-news-category]");
+      const emptyMessage = document.getElementById("newsFilterEmpty");
+      const newsSection = document.getElementById("news");
+
+      if (!filters.length || !cards.length || !emptyMessage) return;
+
+      filters.forEach((filter) => {
+
+        filter.addEventListener("click", (event) => {
+
+          event.preventDefault();
+
+          const selectedCategory = filter.dataset.newsFilter;
+          let visibleCount = 0;
+
+          filters.forEach((item) => {
+
+            const isActive = item === filter;
+
+            item.classList.toggle("active", isActive);
+
+            if (isActive) {
+              item.setAttribute("aria-current", "true");
+            } else {
+              item.removeAttribute("aria-current");
+            }
+
+          });
+
+
+          cards.forEach((card) => {
+
+            const matches =
+              selectedCategory === "all" ||
+              card.dataset.newsCategory === selectedCategory;
+
+            card.hidden = !matches;
+
+            if (matches) visibleCount++;
+
+          });
+
+
+          emptyMessage.hidden = visibleCount > 0;
+
+
+          if (newsSection) {
+
+            newsSection.scrollIntoView({
+              behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches ? "auto" : "smooth",
+              block: "start"
+            });
+
+          }
+
+        });
+
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

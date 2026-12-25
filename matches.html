@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore football fixtures, match schedules, live score demonstrations and results from Zambia, Africa and around the world on Zed Football Hub.">
+
+  <meta name="theme-color" content="#14243a">
+
+  <title>Football Matches & Results | Zed Football Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    /* =====================================================
+       MATCHES PAGE
+       TYPOGRAPHY, READABILITY & ALIGNMENT
+    ===================================================== */
+
+    .matches-page {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* INTRODUCTION */
+
+    .matches-intro .container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .matches-intro h1,
+    .matches-panel-heading h2,
+    .matches-sidebar-card h3,
+    .competition-card strong {
+      font-family: 'Manrope', sans-serif;
+      text-wrap: balance;
+    }
+
+    .matches-intro h1 {
+      width: 100%;
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .matches-intro p {
+      max-width: 650px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.75;
+      font-weight: 400;
+      color: var(--text-muted, inherit);
+    }
+
+    /* SECTION HEADINGS */
+
+    .matches-panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .matches-panel-heading > div {
+      min-width: 0;
+    }
+
+    .matches-panel-heading h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 23px);
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      line-height: 1.4;
+    }
+
+    .sample-label {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 9px;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    /* MATCH FILTERS */
+
+    .match-filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .match-filter-button {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    /* MATCH DATE AND LEAGUE INFORMATION */
+
+    .match-date-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    .match-date-heading span:first-child {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .45px;
+    }
+
+    .match-date-heading span:last-child {
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .match-league-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    .match-league-name > span:first-child {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .35px;
+    }
+
+    .match-league-name > span:last-child {
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* MATCH TEAM NAMES */
+
+    .match-page-teams {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .match-page-team {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .match-page-team.away {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .match-page-team strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .team-placeholder {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* KICK-OFF TIME AND SCORE */
+
+    .match-page-time {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      text-align: center;
+    }
+
+    .match-page-time strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .match-page-time span {
+      margin-top: 3px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* MATCH CARD FOOTER */
+
+    .match-page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .match-page-footer span:last-child {
+      text-align: right;
+    }
+
+    .live-match-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* COMPETITIONS */
+
+    .competition-section .matches-panel-heading {
+      margin-bottom: 16px;
+    }
+
+    .competition-card {
+      min-width: 0;
+    }
+
+    .competition-card strong {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .competition-card small {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* SIDEBAR */
+
+    .matches-sidebar-card {
+      min-width: 0;
+    }
+
+    .matches-sidebar-card h3 {
+      margin-top: 0;
+      margin-bottom: 9px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -.35px;
+    }
+
+    .matches-sidebar-card p {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    .matches-sidebar-card a {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+
+    /* ACCESSIBILITY */
+
+    .match-filter-button:focus-visible,
+    .competition-card:focus-visible,
+    .matches-sidebar-card a:focus-visible {
+      outline: 3px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================
+       TABLET
+    ===================================================== */
+
+    @media (max-width: 900px) {
+
+      .matches-intro p {
+        max-width: 600px;
+      }
+
+      .matches-page-team strong {
+        font-size: 13px;
+      }
+
+    }
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 600px) {
+
+      .matches-intro h1 {
+        font-size: 29px;
+        line-height: 1.25;
+        letter-spacing: -.7px;
+      }
+
+      .matches-intro p {
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .matches-panel-heading {
+        gap: 10px;
+      }
+
+      .matches-panel-heading h2 {
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .sample-label {
+        padding: 5px 7px;
+        font-size: 9px;
+      }
+
+      .match-filter-tabs {
+        gap: 6px;
+      }
+
+      .match-filter-button {
+        font-size: 12px;
+      }
+
+      .match-date-heading {
+        gap: 8px;
+      }
+
+      .match-date-heading span:first-child {
+        font-size: 10px;
+      }
+
+      .match-date-heading span:last-child {
+        font-size: 10px;
+      }
+
+      .match-league-name {
+        gap: 8px;
+      }
+
+      .match-league-name > span:first-child {
+        font-size: 10px;
+      }
+
+      .match-league-name > span:last-child {
+        font-size: 9px;
+      }
+
+      .match-page-teams {
+        gap: 6px;
+      }
+
+      .match-page-team {
+        gap: 6px;
+      }
+
+      .match-page-team strong {
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .team-placeholder {
+        width: 27px;
+        height: 27px;
+        font-size: 11px;
+      }
+
+      .match-page-time {
+        min-width: 53px;
+      }
+
+      .match-page-time strong {
+        font-size: 17px;
+      }
+
+      .match-page-time span {
+        font-size: 10px;
+      }
+
+      .match-page-footer {
+        gap: 8px;
+        font-size: 10px;
+      }
+
+      .competition-section .matches-panel-heading {
+        margin-bottom: 13px;
+      }
+
+      .competition-card strong {
+        font-size: 12px;
+      }
+
+      .competition-card small {
+        font-size: 10px;
+      }
+
+      .matches-sidebar-card h3 {
+        font-size: 18px;
+      }
+
+      .matches-sidebar-card p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+    }
+
+    /* SMALL MOBILE SCREENS */
+
+    @media (max-width: 380px) {
+
+      .matches-intro h1 {
+        font-size: 27px;
+      }
+
+      .match-page-team strong {
+        font-size: 10px;
+      }
+
+      .team-placeholder {
+        width: 24px;
+        height: 24px;
+      }
+
+      .match-page-time {
+        min-width: 48px;
+      }
+
+      .match-page-time strong {
+        font-size: 16px;
+      }
+
+      .match-page-footer {
+        font-size: 9px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <div class="header-container">
+
+      <a href="index.html" class="brand" aria-label="Zed Football Hub homepage">
+        <span class="brand-mark">Z</span>
+        <span class="brand-text">
+          <strong>ZED FOOTBALL</strong>
+          <small>HUB</small>
+        </span>
+      </a>
+
+      <div id="zfhNavigation" class="zfh-navigation-slot"></div>
+
+      <div class="header-actions">
+
+        <button class="search-button" type="button" aria-label="Search">
+          <span aria-hidden="true">⌕</span>
+        </button>
+
+        <button class="account-button" type="button" disabled>
+          Sign in (soon)
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="matches-page">
+
+    <!-- INTRODUCTION -->
+    <section class="matches-intro">
+
+      <div class="container">
+
+        <h1>Matches & Results</h1>
+
+        <p>
+          Keep up with upcoming fixtures, match scores and results from football competitions in Zambia and around the world.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <div class="container matches-page-layout">
+
+      <div class="matches-main-column">
+
+
+        <!-- FIXTURES AND RESULTS -->
+        <section class="matches-panel" id="schedule">
+
+          <div class="matches-panel-heading">
+
+            <div>
+              <h2>Fixtures & Results</h2>
+            </div>
+
+            <span class="sample-label">DEMO DATA</span>
+
+          </div>
+
+
+          <!-- MATCH STATUS TABS -->
+          <div class="match-filter-tabs"
+            role="group"
+            aria-label="Filter matches by status">
+
+            <button
+              class="match-filter-button active"
+              type="button"
+              data-match-filter="upcoming"
+              aria-pressed="true">
+              Upcoming
+            </button>
+
+            <button
+              class="match-filter-button"
+              type="button"
+              data-match-filter="live"
+              aria-pressed="false">
+              Live
+            </button>
+
+            <button
+              class="match-filter-button"
+              type="button"
+              data-match-filter="results"
+              aria-pressed="false">
+              Results
+            </button>
+
+          </div>
+
+
+          <!-- UPCOMING MATCHES -->
+          <div class="matches-list" data-match-group="upcoming">
+
+            <div class="match-date-heading">
+              <span>UPCOMING FIXTURES</span>
+              <span>Sample schedule</span>
+            </div>
+
+
+            <!-- MATCH 1 -->
+            <article class="match-page-card">
+
+              <div class="match-league-name">
+                <span>ENGLISH PREMIER LEAGUE</span>
+                <span>Sample fixture</span>
+              </div>
+
+              <div class="match-page-teams">
+
+                <div class="match-page-team">
+                  <span class="team-placeholder" aria-hidden="true">A</span>
+                  <strong>Arsenal</strong>
+                </div>
+
+                <div class="match-page-time">
+                  <strong>17:30</strong>
+                  <span>Kick-off</span>
+                </div>
+
+                <div class="match-page-team away">
+                  <strong>Manchester City</strong>
+                  <span class="team-placeholder" aria-hidden="true">M</span>
+                </div>
+
+              </div>
+
+              <div class="match-page-footer">
+                <span>Competition fixture</span>
+                <span>Match details coming soon</span>
+              </div>
+
+            </article>
+
+
+            <!-- MATCH 2 -->
+            <article class="match-page-card">
+
+              <div class="match-league-name">
+                <span>SPANISH LA LIGA</span>
+                <span>Sample fixture</span>
+              </div>
+
+              <div class="match-page-teams">
+
+                <div class="match-page-team">
+                  <span class="team-placeholder" aria-hidden="true">R</span>
+                  <strong>Real Madrid</strong>
+                </div>
+
+                <div class="match-page-time">
+                  <strong>20:00</strong>
+                  <span>Kick-off</span>
+                </div>
+
+                <div class="match-page-team away">
+                  <strong>Barcelona</strong>
+                  <span class="team-placeholder" aria-hidden="true">B</span>
+                </div>
+
+              </div>
+
+              <div class="match-page-footer">
+                <span>Competition fixture</span>
+                <span>Match details coming soon</span>
+              </div>
+
+            </article>
+
+
+            <!-- MATCH 3 -->
+            <article class="match-page-card">
+
+              <div class="match-league-name">
+                <span>ITALIAN SERIE A</span>
+                <span>Sample fixture</span>
+              </div>
+
+              <div class="match-page-teams">
+
+                <div class="match-page-team">
+                  <span class="team-placeholder" aria-hidden="true">I</span>
+                  <strong>Inter Milan</strong>
+                </div>
+
+                <div class="match-page-time">
+                  <strong>19:45</strong>
+                  <span>Kick-off</span>
+                </div>
+
+                <div class="match-page-team away">
+                  <strong>Juventus</strong>
+                  <span class="team-placeholder" aria-hidden="true">J</span>
+                </div>
+
+              </div>
+
+              <div class="match-page-footer">
+                <span>Competition fixture</span>
+                <span>Match details coming soon</span>
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- LIVE MATCH DEMONSTRATION -->
+          <div class="matches-list"
+            data-match-group="live"
+            hidden>
+
+            <div class="match-date-heading">
+              <span>LIVE SCORE DISPLAY</span>
+              <span>Demonstration only</span>
+            </div>
+
+
+            <article class="match-page-card">
+
+              <div class="match-league-name">
+                <span>ENGLISH PREMIER LEAGUE</span>
+                <span class="live-match-label">● DEMO</span>
+              </div>
+
+              <div class="match-page-teams">
+
+                <div class="match-page-team">
+                  <span class="team-placeholder" aria-hidden="true">L</span>
+                  <strong>Liverpool</strong>
+                </div>
+
+                <div class="match-page-time">
+                  <strong>2 - 1</strong>
+                  <span>64'</span>
+                </div>
+
+                <div class="match-page-team away">
+                  <strong>Chelsea</strong>
+                  <span class="team-placeholder" aria-hidden="true">C</span>
+                </div>
+
+              </div>
+
+              <div class="match-page-footer">
+                <span>Sample score</span>
+                <span>Not connected to live data</span>
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- RESULTS -->
+          <div class="matches-list"
+            data-match-group="results"
+            hidden>
+
+            <div class="match-date-heading">
+              <span>RECENT RESULTS</span>
+              <span>Sample scores</span>
+            </div>
+
+
+            <article class="match-page-card">
+
+              <div class="match-league-name">
+                <span>ENGLISH PREMIER LEAGUE</span>
+                <span>Full time</span>
+              </div>
+
+              <div class="match-page-teams">
+
+                <div class="match-page-team">
+                  <span class="team-placeholder" aria-hidden="true">A</span>
+                  <strong>Arsenal</strong>
+                </div>
+
+                <div class="match-page-time">
+                  <strong>3 - 1</strong>
+                  <span>FT</span>
+                </div>
+
+                <div class="match-page-team away">
+                  <strong>Tottenham</strong>
+                  <span class="team-placeholder" aria-hidden="true">T</span>
+                </div>
+
+              </div>
+
+              <div class="match-page-footer">
+                <span>Sample result</span>
+                <span>Not an official score</span>
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- POPULAR COMPETITIONS -->
+        <section class="competition-section">
+
+          <div class="matches-panel-heading">
+
+            <div>
+              <span class="eyebrow">EXPLORE FOOTBALL</span>
+              <h2>Popular Competitions</h2>
+            </div>
+
+          </div>
+
+
+          <div class="competition-grid">
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">PL</span>
+              <strong>Premier League</strong>
+              <small>England</small>
+            </a>
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">LL</span>
+              <strong>La Liga</strong>
+              <small>Spain</small>
+            </a>
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">SA</span>
+              <strong>Serie A</strong>
+              <small>Italy</small>
+            </a>
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">BL</span>
+              <strong>Bundesliga</strong>
+              <small>Germany</small>
+            </a>
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">UCL</span>
+              <strong>Champions League</strong>
+              <small>Europe</small>
+            </a>
+
+            <a href="#schedule" class="competition-card">
+              <span class="competition-icon">MSL</span>
+              <strong>MTN Super League</strong>
+              <small>Zambia</small>
+            </a>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- SIDEBAR -->
+      <aside class="matches-sidebar">
+
+
+        <!-- FOOTBALL NEWS -->
+        <div class="matches-sidebar-card">
+
+          <span class="eyebrow">ZFH FOOTBALL</span>
+
+          <h3>More than the match.</h3>
+
+          <p>
+            Get closer to the game with football news, match reports, transfer updates and analysis.
+          </p>
+
+          <a href="news.html">Explore Football News →</a>
+
+        </div>
+
+
+        <!-- ZAMBIAN FOOTBALL -->
+        <div class="matches-sidebar-card">
+
+          <span class="eyebrow">ZAMBIAN FOOTBALL</span>
+
+          <h3>Keep up with the local game.</h3>
+
+          <p>
+            Follow Zambian clubs, national teams, players and domestic competitions.
+          </p>
+
+          <a href="news.html">Explore Zambian Football →</a>
+
+        </div>
+
+
+        <!-- BUSINESS HUB -->
+        <div class="matches-sidebar-card business-sidebar-card">
+
+          <span class="eyebrow">BUSINESS HUB</span>
+
+          <h3>Opportunities beyond football.</h3>
+
+          <p>
+            Discover businesses, products, services and career opportunities through ZFH.
+          </p>
+
+          <a href="business.html">Explore Business Hub →</a>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="brand footer-logo">
+            <span class="brand-mark">Z</span>
+
+            <span class="brand-text">
+              <strong>ZED FOOTBALL</strong>
+              <small>HUB</small>
+            </span>
+          </a>
+
+          <p>
+            Football, business and opportunities — connected in one place.
+          </p>
+
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Football</h3>
+          <a href="news.html">News</a>
+          <a href="matches.html">Matches</a>
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Business</h3>
+          <a href="business.html">Directory</a>
+          <a href="more.html#careers">Careers</a>
+          <a href="more.html#marketplace">Marketplace</a>
+          <a href="more.html#services">Services</a>
+        </div>
+
+
+        <div class="footer-column">
+          <h3>Information</h3>
+          <a href="more.html#about">About ZFH</a>
+          <a href="more.html#contact">Contact</a>
+          <a href="more.html#privacy">Privacy</a>
+          <a href="more.html#terms">Terms</a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="currentYear">2026</span> Zed Football Hub.
+        </span>
+
+        <span>Football. Business. Opportunities.</span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BUSINESS HUB SHORTCUT -->
+  <aside class="business-widget" aria-label="Business Hub shortcut">
+
+    <div class="business-widget-copy">
+
+      <span class="widget-indicator"></span>
+
+      <div>
+        <strong>Business Hub</strong>
+        <small>Discover businesses and opportunities</small>
+      </div>
+
+    </div>
+
+    <a href="business.html" aria-label="Explore Business Hub">
+      Explore <span aria-hidden="true">→</span>
+    </a>
+
+  </aside>
+
+
+  <!-- MATCH FILTER FUNCTION -->
+  <script>
+    (() => {
+      "use strict";
+
+      const filterButtons = document.querySelectorAll(
+        "[data-match-filter]"
+      );
+
+      const matchGroups = document.querySelectorAll(
+        "[data-match-group]"
+      );
+
+      if (!filterButtons.length || !matchGroups.length) {
+        return;
+      }
+
+      function showMatchGroup(selectedFilter) {
+
+        filterButtons.forEach((button) => {
+
+          const isActive =
+            button.dataset.matchFilter === selectedFilter;
+
+          button.classList.toggle("active", isActive);
+
+          button.setAttribute(
+            "aria-pressed",
+            String(isActive)
+          );
+
+        });
+
+        matchGroups.forEach((group) => {
+
+          group.hidden =
+            group.dataset.matchGroup !== selectedFilter;
+
+        });
+
+      }
+
+      filterButtons.forEach((button) => {
+
+        button.addEventListener("click", () => {
+          showMatchGroup(button.dataset.matchFilter);
+        });
+
+      });
+
+      showMatchGroup("upcoming");
+
+    })();
+  </script>
+
+</body>
+</html>
